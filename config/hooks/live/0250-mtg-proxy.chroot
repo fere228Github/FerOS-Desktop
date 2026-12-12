@@ -1,0 +1,40 @@
+#!/bin/sh
+# FerOS: встроенный MTProto-прокси для Telegram (mtg, FakeTLS поверх WebSocket-заголовков).
+# Секрет генерится при первом запуске: /etc/feros/mtg.secret, домен-маскировка google.com.
+set -e
+mkdir -p /etc/feros /usr/lib/feros
+
+# mtg вендорим локально (scripts/fetch-mtg.py): GitHub API на сборке режет rate limit
+cp /usr/local/share/feros-pkgs/mtg /usr/local/bin/mtg
+chmod +x /usr/local/bin/mtg
+
+cat > /usr/lib/feros/mtg-run.sh <<'EOS'
+#!/bin/sh
+# Первый запуск: генерим секрет FakeTLS (маскировка под google.com при WS-handshake).
+SFILE=/etc/feros/mtg.secret
+if [ ! -s "$SFILE" ]; then
+  /usr/local/bin/mtg generate-secret --hex google.com > "$SFILE.tmp" && mv "$SFILE.tmp" "$SFILE"
+  chmod 600 "$SFILE"
+fi
+SECRET=$(cat "$SFILE")
+exec /usr/local/bin/mtg run -a 0.0.0.0 -p 443 -s "$SECRET"
+EOS
+chmod +x /usr/lib/feros/mtg-run.sh
+
+cat > /etc/systemd/system/feros-mtg.service <<'EOF'
+[Unit]
+Description=FerOS MTProto proxy for Telegram (mtg, FakeTLS)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/lib/feros/mtg-run.sh
+Restart=on-failure
+RestartSec=3
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target
+EOF
+systemctl enable feros-mtg.service >/dev/null 2>&1 || true
+echo "mtg proxy ok (порт 443, ссылку прокси бери из /etc/feros/mtg.secret)"

@@ -1,0 +1,32 @@
+#!/bin/sh
+# FerOS: внешние репозитории + приложения с коробки.
+#  - WineHQ trixie: winehq-stable (Windows-приложения + Proton-под капотом lutris/steam)
+#  - Waydroid: Android-приложения (LineageOS-образ качается при первом запуске,
+#    см. /usr/lib/feros/waydroid-first-run.sh)
+#  - steam-installer: нативный Steam (ставится здесь, потому что требует i386,
+#    включённый хуком 0150 до пакетной стадии live-build)
+set -e
+export DEBIAN_FRONTEND=noninteractive
+
+# WineHQ
+mkdir -p /etc/apt/keyrings
+curl -fsSL https://dl.winehq.org/wine-builds/winehq.key -o /etc/apt/keyrings/winehq.gpg
+echo "deb [signed-by=/etc/apt/keyrings/winehq.gpg] https://dl.winehq.org/wine-builds/debian trixie main" \
+  > /etc/apt/sources.list.d/winehq.list
+
+# Waydroid (upstream-репозиторий, noble-карман работает на trixie — зависимости python3/lxc)
+curl -fsSL https://repo.waydro.id/waydroid.gpg -o /etc/apt/keyrings/waydroid.gpg
+echo "deb [signed-by=/etc/apt/keyrings/waydroid.gpg] https://repo.waydro.id/ noble main" \
+  > /etc/apt/sources.list.d/waydroid.list
+
+apt-get update -qq
+# noble-версия python3-gbinder требует python <3.13, trixie — 3.13: сначала backports-версия
+apt-get install -y -qq -o Acquire::Retries=3 -t trixie-backports python3-gbinder
+# зеркала временами отваливаются посреди сборки — ретраи обязательны
+apt-get install -y -qq -o Acquire::Retries=3 winehq-stable winetricks lxc python3 curl gnupg steam-installer \
+  || apt-get install -y -qq -o Acquire::Retries=3 --fix-missing winehq-stable winetricks lxc python3 curl gnupg steam-installer
+# waydroid: локальный .deb (scripts/fetch-waydroid.py) — зеркало repo.waydro.id режет коннекты при сборке
+apt-get install -y -qq -o Acquire::Retries=3 /usr/local/share/feros-pkgs/waydroid_1.6.3_all.deb \
+  || apt-get install -y -qq --fix-missing /usr/local/share/feros-pkgs/waydroid_1.6.3_all.deb
+curl -fsSL https://repo.waydro.id/gradle.catchup 2>/dev/null || true
+echo "repos+apps ok (wine/waydroid установлены, образ Android — при первом запуске)"

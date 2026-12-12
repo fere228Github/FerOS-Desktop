@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="FerOS mark">
+  <defs>
+    <linearGradient id="flame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb01a"/>
+      <stop offset=".55" stop-color="#ff5c1a"/>
+      <stop offset="1" stop-color="#e63a5f"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#flame)">
+    <rect x="62" y="40" width="34" height="176" rx="7"/>
+    <rect x="62" y="40" width="118" height="32" rx="7"/>
+    <rect x="62" y="108" width="84" height="27" rx="7"/>
+  </g>
+  <path d="M180 40 C166 63 156 75 156 91 C156 107 168 117 180 110 C192 103 197 89 192 73 C189 63 185 51 180 40 Z" fill="#ffb01a"/>
+</svg>

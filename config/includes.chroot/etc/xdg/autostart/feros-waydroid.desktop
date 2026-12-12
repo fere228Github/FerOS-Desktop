@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=FerOS Waydroid first run
+Comment=Инициализация Android-образа при первом входе
+Exec=/usr/lib/feros/waydroid-first-run.sh
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

@@ -1,0 +1,67 @@
+# FerOS Desktop
+
+**FerOS** — живая операционная система на базе **Debian 13 (trixie)** с собственным
+бутом, установщиком на Calamares, упором на анонимность и игры.
+
+Рядом лежит Android-FerOS (`../README.md`, Redmi Note 5A / NetHunter) — это
+отдельная ветка, здесь не трогается. Эта папка — десктоп.
+
+## Что внутри
+
+| Слой | Реализация |
+|---|---|
+| База | Debian 13 trixie, `live-build`, amd64, squashfs |
+| Установщик | Calamares (брендированный FerOS), пресеты: `anonymity`, `gaming`, `full` |
+| Анонимность | `tor` + `torsocks`, `i2pd`, `firejail`, `apparmor`, `ufw` (default deny out), `macchanger`, отключённая телеметрия, случайный hostname/MAC на boot |
+| Игры | Steam нативный (`steam-installer`, contrib), Lutris, WineHQ `winehq-stable` + winetricks (Windows-приложения из коробки), `mangohud`, `gamemode`, драйверы `firmware-*`, microcode (gamescope подтягивается из trixie-backports через lutris) |
+| Android | Waydroid (upstream-репозиторий): Android-приложения на рабочем столе, образ LineageOS качается при первом входе (`waydroid-first-run.sh`) |
+| Telegram | `telegram-desktop` + встроенный MTProto-прокси `mtg` (FakeTLS/WS, порт 443, секрет в `/etc/feros/mtg.secret`) |
+| Логотип | `branding/logo.svg` — буква F в виде пламени/метки, используется в Calamares, Plymouth и GRUB |
+| Рабочий стол | GNOME 47 + libadwaita в Material You-стиле: оранжевый акцент `#ff5c1a`, тёмная схема, Papirus-Dark, adw-gtk3-dark, dash-to-dock (хук `0400-m3-style.chroot`) |
+
+## Лого
+
+`branding/logo.svg` — щит-метка «F». Цвета: `#ff5c1a` (огонь) + `#11151c` (тёмный).
+Конвертируется в PNG для Calamares скриптом `scripts/make-logo-png.sh` (нужен `inkscape` или `rsvg-convert`).
+
+## Сборка (на Linux / WSL Debian)
+
+```bash
+sudo apt update && sudo apt install -y live-build debootstrap squashfs-tools xorriso
+./scripts/build-iso.sh            # -> out/feros-desktop-*.iso
+./scripts/build-iso.sh --preset anonymity   # только анонимный стек
+./scripts/build-iso.sh --preset gaming      # только игровой стек
+```
+
+ISO грузится в Live-режиме. Установщик — `FerOS Install System` на рабочем столе
+_live-сессии (autostart из `config/includes.chroot/usr/share/applications/`).
+
+Сборка с Windows (WSL уже включён после перезагрузки) — одна команда из папки проекта:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\build-windows.ps1 -Preset full
+```
+
+## Структура
+
+```
+FerOS-Desktop/
+├── branding/            logo.svg, calamares-branding/ (conf, sidebar qml-тени)
+├── config/              live-build config (auto/, hooks/, includes.chroot/)
+│   ├── calamares/       modules/*.conf, settings.conf, branding.desc
+│   └── packages/        списки пакетов по пресетам
+├── installer/
+│   └── presets.conf     пресеты выбора в Calamares welcome
+└── scripts/             build-iso.sh, make-logo-png.sh, verify.sh
+```
+
+## Запуск в QEMU для проверки
+
+```bash
+./scripts/verify.sh out/feros-desktop-*.iso   # поднимает qemu с ISO, 4G RAM, 25G диск
+```
+
+## Лицензии
+
+Debian и пакеты — по своим лицензиям (GPL/Apache/BSD). Брендинг FerOS — MIT.
+Tor/I2P/Steam/Wine — их собственные условия, система их не перелицензирует.

@@ -1,0 +1,5 @@
+#!/bin/sh
+# FerOS: тема загрузки Plymouth — spinner с фирменным watermark (лого в /usr/share/plymouth/themes/spinner/watermark.png)
+set -e
+plymouth-set-default-theme -R spinner
+echo "plymouth feros ok"

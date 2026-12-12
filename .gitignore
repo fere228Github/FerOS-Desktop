@@ -1,0 +1,8 @@
+out/
+cache/
+build.log
+build-inc.log
+config/package-lists/feros-base.list.chroot
+chroot/
+binary/
+.build/

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=FerOS Install System
+Comment=Установить FerOS рядом или вместо текущей системы
+Exec=calamares
+Icon=feros-logo
+Terminal=false
+Categories=System;

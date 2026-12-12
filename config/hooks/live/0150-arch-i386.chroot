@@ -1,0 +1,6 @@
+#!/bin/sh
+# FerOS: нужна i386 для Wine32/Steam. Включаем архивное зеркало с i386 до установки пакетов-хуков.
+set -e
+dpkg --add-architecture i386
+apt-get update -qq
+echo "i386 arch on"

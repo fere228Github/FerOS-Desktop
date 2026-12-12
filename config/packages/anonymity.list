@@ -1,0 +1,13 @@
+# Пресет anonymity: сеть без отпечатка хоста
+onioncircuits
+torsocks
+i2pd
+firejail
+apparmor-profiles-extra
+ufw
+macchanger
+network-manager-gnome
+gnupg
+keepassxc
+cryptsetup
+telegram-desktop

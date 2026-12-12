@@ -1,0 +1,6 @@
+# Пресет gaming: Steam/Lutris/Wine с оверхедом поменьше
+lutris
+mangohud
+gamemode
+libvulkan1 mesa-vulkan-drivers vulkan-tools
+libgl1-mesa-dri mesa-utils

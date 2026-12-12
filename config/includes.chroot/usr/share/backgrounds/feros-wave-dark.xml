@@ -1,0 +1,16 @@
+<background>
+  <starttime>
+    <year>2026</year><month>12</month><day>11</day><hour>0</hour><minute>0</minute><second>0</second>
+  </starttime>
+  <fixed>
+    <picture-options>zoom</picture-options>
+    <color>#11151c</color>
+    <secondary-color>#1c2534</secondary-color>
+    <pcolor>#ff5c1a</pcolor>
+    <scolor>#181f2b</scolor>
+  </fixed>
+  <static>
+    <duration>86400</duration>
+    <file>/usr/share/backgrounds/feros-wave.svg</file>
+  </static>
+</background>

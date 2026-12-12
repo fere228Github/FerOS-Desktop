@@ -1,0 +1,13 @@
+# Рабочий стол FerOS: GNOME 47 (libadwaita) — ближайший аналог Material You из коробки:
+# акценты, новые диалоги, анимации. Тема/иконки/акцент задаются dconf-хуком 0400-m3.chroot.
+gnome-core
+gdm3
+gnome-tweaks
+gnome-shell-extension-manager
+gnome-shell-extension-dashtodock
+libadwaita-1-0
+papirus-icon-theme
+fonts-inter
+loupe
+showtime
+ptyxis
