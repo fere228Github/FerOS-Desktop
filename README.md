@@ -61,6 +61,20 @@ FerOS-Desktop/
 ./scripts/verify.sh out/feros-desktop-*.iso   # поднимает qemu с ISO, 4G RAM, 25G диск
 ```
 
+## Онлайн-установка
+
+Образ лежит в GitHub Releases (две части <2 ГБ, лимит ассетов). Установщик в этом
+репозитории сам качает части, склеивает ISO, сверяет SHA256 и пишет флешку:
+
+- Windows (от администратора для записи): `powershell -ExecutionPolicy Bypass -File .\install-online.ps1`
+- Linux: `./install-online.sh` или `sudo ./install-online.sh --write /dev/sdX`
+
+SHA256 полного образа v1.0: `db442b1f334017a7b6cdbf3200516231d8700def77fdc5525924aa56bdf41aa3`
+
+Дальше образ можно переложить на бесплатное зеркало без лимита 2 ГБ —
+Cloudflare R2 (10 ГБ бесплатно, egress 0 ₽) — тогда установщик станет ещё проще:
+один файл вместо склейки.
+
 ## Лицензии
 
 Debian и пакеты — по своим лицензиям (GPL/Apache/BSD). Брендинг FerOS — MIT.
