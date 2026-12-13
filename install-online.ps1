@@ -1,38 +1,44 @@
 ﻿# FerOS Online Installer (Windows)
-# Качает образ FerOS Desktop с GitHub Release (2 части <2ГБ), склеивает, сверяет SHA256
-# и по выбору пишет на выбранный физический диск (флешку). Запуск от администратора НЕ обязателен
-# для скачивания; запись на диск требует админа и подтверждения.
+# Основной источник: archive.org (один файл). Fallback: GitHub Release (2 части <2ГБ).
+# Скачивает образ, сверяет SHA256 и по выбору пишет на выбранный физический диск (флешку).
+# Запись на диск требует администратора и подтверждения.
 param(
   [string]$OutDir = "$env:USERPROFILE\Downloads\FerOS",
   [string]$ExpectedHash = "db442b1f334017a7b6cdbf3200516231d8700def77fdc5525924aa56bdf41aa3",
   [switch]$SkipWrite
 )
 $ErrorActionPreference = "Stop"
-$Base = "https://github.com/fere228Github/FerOS-Desktop/releases/download/v1.0"
-$Parts = @("feros-desktop-full-2026-12-11.iso.001", "feros-desktop-full-2026-12-11.iso.002")
+$IsoName = "feros-desktop-full-2026-12-11.iso"
+$ArchiveUrl = "https://archive.org/download/feros-desktop-1.0/$IsoName"
+$ReleaseBase = "https://github.com/fere228Github/FerOS-Desktop/releases/download/v1.0"
+$Parts = @("$IsoName.001", "$IsoName.002")
 New-Item -ItemType Directory -Force $OutDir | Out-Null
+$iso = Join-Path $OutDir $IsoName
 
-foreach ($p in $Parts) {
-  $dest = Join-Path $OutDir $p
-  Write-Host "Скачиваю $p ..."
-  curl.exe -L -C - --retry 5 --retry-delay 3 -o $dest "$Base/$p"
-  if ($LASTEXITCODE -ne 0) { throw "скачивание $p упало ($LASTEXITCODE)" }
+function Test-Hash($path) {
+  if (-not (Test-Path $path)) { return $false }
+  ((Get-FileHash $path -Algorithm SHA256).Hash.ToLower() -eq $ExpectedHash.ToLower())
 }
-curl.exe -L -C - --retry 5 -o (Join-Path $OutDir "SHA256SUMS.txt") "$Base/SHA256SUMS.txt"
 
-$iso = Join-Path $OutDir "feros-desktop-full-2026-12-11.iso"
-Write-Host "Склеиваю образ ..."
-$out = [IO.File]::Create($iso)
-try {
+Write-Host "Пробую archive.org (один файл) ..."
+curl.exe -L -C - --retry 5 --retry-delay 3 -o $iso $ArchiveUrl
+if ($LASTEXITCODE -ne 0 -or -not (Test-Hash $iso)) {
+  Write-Host "archive.org не дал целый файл - беру части с GitHub Release ..."
+  Remove-Item $iso -Force -ErrorAction SilentlyContinue
   foreach ($p in $Parts) {
-    $in = [IO.File]::OpenRead((Join-Path $OutDir $p))
-    $in.CopyTo($out); $in.Close()
+    $dest = Join-Path $OutDir $p
+    curl.exe -L -C - --retry 5 --retry-delay 3 -o $dest "$ReleaseBase/$p"
+    if ($LASTEXITCODE -ne 0) { throw "скачивание $p упало ($LASTEXITCODE)" }
   }
-} finally { $out.Close() }
-
-Write-Host "Проверяю SHA256 ..."
-$hash = (Get-FileHash $iso -Algorithm SHA256).Hash.ToLower()
-if ($hash -ne $ExpectedHash.ToLower()) { throw "хеш не сошёлся: $hash" }
+  $out = [IO.File]::Create($iso)
+  try {
+    foreach ($p in $Parts) {
+      $in = [IO.File]::OpenRead((Join-Path $OutDir $p))
+      $in.CopyTo($out); $in.Close()
+    }
+  } finally { $out.Close() }
+}
+if (-not (Test-Hash $iso)) { throw "SHA256 не сошёлся после скачивания: $iso" }
 Write-Host "OK: $iso (SHA256 совпал)"
 
 if ($SkipWrite) { Write-Host "Готово. -SkipWrite: диск не трогал."; return }
