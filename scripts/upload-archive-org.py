@@ -24,12 +24,23 @@ def main():
     if not iso.exists():
         print(f"нет файла: {iso}")
         sys.exit(1)
-    if not (os.environ.get("IA_ACCESS_KEY") and os.environ.get("IA_SECRET_KEY")):
+    # ia.upload() без явных ключей игнорирует конфиг сессии (auth из параметров) — читаем сами:
+    # env IA_ACCESS_KEY_ID/IA_SECRET_ACCESS_KEY или [s3] в ~/.config/internetarchive/ia.ini
+    access = os.environ.get("IA_ACCESS_KEY_ID")
+    secret = os.environ.get("IA_SECRET_ACCESS_KEY")
+    if not (access and secret):
+        import configparser
+
         ini = Path.home() / ".config/internetarchive/ia.ini"
-        if not ini.exists():
-            print("Нет ключей archive.org. Возьми Access/Secret здесь: https://archive.org/account/s3.php")
-            print("Дальше либо env IA_ACCESS_KEY/IA_SECRET_KEY, либо ia configure (создаст", ini, ")")
-            sys.exit(2)
+        if ini.exists():
+            cp = configparser.ConfigParser()
+            cp.read(ini)
+            access = access or cp.get("s3", "access", fallback=None)
+            secret = secret or cp.get("s3", "secret", fallback=None)
+    if not (access and secret):
+        print("Нет ключей archive.org. Возьми Access/Secret здесь: https://archive.org/account/s3.php")
+        print("Дальше либо env IA_ACCESS_KEY_ID/IA_SECRET_ACCESS_KEY, либо ia configure (создаст ~/.config/internetarchive/ia.ini, секция [s3])")
+        sys.exit(2)
     import internetarchive as ia
 
     metadata = {
@@ -48,7 +59,7 @@ def main():
         "subject": "feros;debian;live-iso;linux;anonymity;gaming",
     }
     print(f"Заливаю {iso} ({iso.stat().st_size} bytes) в item {IDENTIFIER} ...")
-    result = ia.upload(IDENTIFIER, files=str(iso), metadata=metadata, retries=3, verify=True)
+    result = ia.upload(IDENTIFIER, files=str(iso), metadata=metadata, access_key=access, secret_key=secret, retries=3, verify=True)
     print("готово:", result)
     print(f"Страница: https://archive.org/details/{IDENTIFIER}")
     print(f"Файл: https://archive.org/download/{IDENTIFIER}/{iso.name}")
