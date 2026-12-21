@@ -9,10 +9,10 @@ windowPlacement: center
 strings:
     productName:         FerOS Desktop
     shortProductName:    FerOS
-    version:             1.0
-    shortVersion:        1.0
-    versionedName:       FerOS Desktop 1.0
-    shortVersionedName:  FerOS 1.0
+    version:             1.1
+    shortVersion:        1.1
+    versionedName:       FerOS Desktop 1.1
+    shortVersionedName:  FerOS 1.1
     bootloaderEntryName: FerOS
     productUrl:          https://www.debian.org
     supportUrl:          https://www.debian.org/support
@@ -28,9 +28,9 @@ images:
 slideshow:               "show.qml"
 
 style:
-   SidebarBackground:    "#11151c"
+   SidebarBackground:    "#111111"
    SidebarText:          "#FFFFFF"
-   SidebarTextCurrent:   "#ffb01a"
-   SidebarBackgroundCurrent: "#ff5c1a"
+   SidebarTextCurrent:   "#ffd84a"
+   SidebarBackgroundCurrent: "#f5c400"
 
 slideshowAPI: 2

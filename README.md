@@ -17,11 +17,11 @@
 | Android | Waydroid (upstream-репозиторий): Android-приложения на рабочем столе, образ LineageOS качается при первом входе (`waydroid-first-run.sh`) |
 | Telegram | `telegram-desktop` + встроенный MTProto-прокси `mtg` (FakeTLS/WS, порт 443, секрет в `/etc/feros/mtg.secret`) |
 | Логотип | `branding/logo.svg` — буква F в виде пламени/метки, используется в Calamares, Plymouth и GRUB |
-| Рабочий стол | GNOME 47 + libadwaita в Material You-стиле: оранжевый акцент `#ff5c1a`, тёмная схема, Papirus-Dark, adw-gtk3-dark, dash-to-dock (хук `0400-m3-style.chroot`) |
+| Рабочий стол | GNOME 47 + libadwaita в Material You-стиле: чёрно-жёлтая тема, акцент `#f5c400`, тёмная схема, Papirus-Dark, adw-gtk3-dark, dash-to-dock (хук `0400-m3-style.chroot`) |
 
-## Лого
+## Логотип и тема
 
-`branding/logo.svg` — щит-метка «F». Цвета: `#ff5c1a` (огонь) + `#11151c` (тёмный).
+`branding/FerOS-logo.jpg` / `branding/logo.png` — основной логотип FerOS. Цвета темы: `#f5c400` (жёлтый) + `#111111` (чёрный).
 Конвертируется в PNG для Calamares скриптом `scripts/make-logo-png.sh` (нужен `inkscape` или `rsvg-convert`).
 
 ## Сборка (на Linux / WSL Debian)

@@ -1,6 +1,6 @@
 #!/bin/sh
 # FerOS: Material You-стиль на GNOME47/libadwaita — системные dconf-ключи:
-# акцент оранжевый (фирменный #ff5c1a), тёмная схема, Papirus, dash-to-dock включён.
+# акцент жёлтый (фирменный #f5c400), тёмная схема, Papirus, dash-to-dock включён.
 set -e
 mkdir -p /etc/dconf/profile /etc/dconf/db/local.d
 cat > /etc/dconf/profile/user <<'EOF'
@@ -10,7 +10,7 @@ system-db:site
 EOF
 cat > /etc/dconf/db/local.d/00-feros-m3 <<'EOF'
 [org/gnome/desktop/interface]
-accent-color='orange'
+accent-color='yellow'
 color-scheme='prefer-dark'
 icon-theme='Papirus-Dark'
 gtk-theme='Adwaita-dark'
@@ -23,7 +23,7 @@ favorite-apps=['org.gnome.Nautilus.desktop', 'org.telegram.desktop.desktop', 'st
 [org/gnome/desktop/background]
 picture-uri='file:///usr/share/backgrounds/feros-wave-dark.xml'
 picture-uri-dark='file:///usr/share/backgrounds/feros-wave-dark.xml'
-primary-color='#11151c'
+primary-color='#111111'
 
 [org/gnome/desktop/session]
 idle-delay=uint32 900

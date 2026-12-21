@@ -16,7 +16,7 @@ OUT = ROOT / "config/includes.chroot/usr/share/plymouth/themes/spinner"
 S = 256          # суперсэмплинг, финал 128
 FINAL = 128
 FRAMES = 30
-STOPS = [(255, 176, 26), (255, 92, 26), (230, 58, 95)]  # верх -> низ знака
+STOPS = [(255, 216, 74), (245, 196, 0), (179, 134, 0)]  # верх -> низ знака (чёрно-жёлтая тема)
 
 
 def lerp(a, b, t):
@@ -69,7 +69,7 @@ def frame(i):
     glow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     gd = ImageDraw.Draw(glow)
     a = int(55 + 35 * math.sin(t * 4 * math.pi + 0.8))
-    gd.ellipse([192 - 46, 70 - 40, 192 + 46, 70 + 40], fill=(255, 140, 40, max(0, a)))
+    gd.ellipse([192 - 46, 70 - 40, 192 + 46, 70 + 40], fill=(245, 196, 0, max(0, a)))
     glow = glow.filter(ImageFilter.GaussianBlur(16))
     base = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     base.alpha_composite(glow)
@@ -91,7 +91,7 @@ def main():
     if wm.exists() and Image.open(wm).size != (128, 128):
         Image.open(wm).convert("RGBA").resize((128, 128), Image.LANCZOS).save(wm)
     # превью для проверки глазами
-    prev = Image.new("RGBA", (FINAL * 4, FINAL), (17, 21, 28, 255))
+    prev = Image.new("RGBA", (FINAL * 4, FINAL), (17, 17, 17, 255))
     for j, idx in enumerate((0, 7, 15, 22)):
         prev.alpha_composite(frames[idx], (j * FINAL, 0))
     prev.save(ROOT / "branding/boot-animation-preview.png")

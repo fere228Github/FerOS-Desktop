@@ -50,10 +50,10 @@ WatermarkHorizontalAlignment=.5
 WatermarkVerticalAlignment=.96
 Transition=none
 TransitionDuration=0.0
-BackgroundStartColor=0x11151c
+BackgroundStartColor=0x111111
 BackgroundEndColor=0x1c2534
-ProgressBarBackgroundColor=0x2a3342
-ProgressBarForegroundColor=0xff5c1a
+ProgressBarBackgroundColor=0x2a2a2a
+ProgressBarForegroundColor=0xf5c400
 MessageBelowAnimation=true
 
 [boot-up]

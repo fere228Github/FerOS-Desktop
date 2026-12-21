@@ -4,10 +4,10 @@
   </starttime>
   <fixed>
     <picture-options>zoom</picture-options>
-    <color>#11151c</color>
-    <secondary-color>#1c2534</secondary-color>
-    <pcolor>#ff5c1a</pcolor>
-    <scolor>#181f2b</scolor>
+    <color>#111111</color>
+    <secondary-color>#1a1a1a</secondary-color>
+    <pcolor>#f5c400</pcolor>
+    <scolor>#181818</scolor>
   </fixed>
   <static>
     <duration>86400</duration>
