@@ -2,7 +2,13 @@ out/
 cache/
 build.log
 build-inc.log
+release.log
+upload-archive.log
 config/package-lists/feros-base.list.chroot
 chroot/
 binary/
 .build/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

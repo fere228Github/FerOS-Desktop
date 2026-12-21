@@ -14,13 +14,22 @@ import os
 import sys
 from pathlib import Path
 
-IDENTIFIER = "feros-desktop-1.0"
+IDENTIFIER = os.environ.get("FEROS_ARCHIVE_IDENTIFIER", "feros-desktop-1.0")
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_ISO = ROOT / "out/feros-desktop-full-2026-12-11.iso"
 
 
+def _pick_iso() -> Path:
+    if DEFAULT_ISO.exists():
+        return DEFAULT_ISO
+    candidates = sorted((ROOT / "out").glob("feros-desktop-*.iso"), key=lambda x: x.stat().st_mtime, reverse=True)
+    if candidates:
+        return candidates[0]
+    return DEFAULT_ISO
+
+
 def main():
-    iso = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_ISO
+    iso = Path(sys.argv[1]) if len(sys.argv) > 1 else _pick_iso()
     if not iso.exists():
         print(f"нет файла: {iso}")
         sys.exit(1)

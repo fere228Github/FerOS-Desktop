@@ -1,4 +1,4 @@
-# FerOS Desktop
+﻿# FerOS Desktop
 
 **FerOS** — живая операционная система на базе **Debian 13 (trixie)** с собственным
 бутом, установщиком на Calamares, упором на анонимность и игры.
@@ -46,13 +46,26 @@ powershell -ExecutionPolicy Bypass -File scripts\build-windows.ps1 -Preset full
 
 ```
 FerOS-Desktop/
-├── branding/            logo.svg, calamares-branding/ (conf, sidebar qml-тени)
-├── config/              live-build config (auto/, hooks/, includes.chroot/)
-│   ├── calamares/       modules/*.conf, settings.conf, branding.desc
-│   └── packages/        списки пакетов по пресетам
+├── branding/                  logo.svg, splash, превью анимации
+├── config/                    live-build config
+│   ├── bootloaders/grub-pc/   тема/конфиг GRUB
+│   ├── calamares/             modules/*.conf, settings.conf, branding.desc
+│   ├── hooks/                 live/binary хуки
+│   ├── includes.chroot/       файлы, попадающие в систему
+│   └── packages/              списки пакетов по пресетам
 ├── installer/
-│   └── presets.conf     пресеты выбора в Calamares welcome
-└── scripts/             build-iso.sh, make-logo-png.sh, verify.sh
+│   └── presets.conf           пресеты выбора в Calamares welcome
+├── scripts/
+│   ├── build-iso.sh           сборка ISO (Linux/WSL)
+│   ├── build-windows.ps1      сборка ISO из Windows через WSL
+│   ├── verify.sh              проверка ISO в QEMU
+│   ├── split-iso.py           резка ISO на части для GitHub Release
+│   ├── upload-archive-org.py  загрузка ISO на archive.org
+│   ├── fetch-mtg.py           скачать mtg (MTProto proxy)
+│   ├── fetch-waydroid.py      скачать waydroid .deb
+│   └── make-boot-animation.py генерация Plymouth-анимации
+├── install-online.ps1         онлайн-установщик (Windows)
+└── install-online.sh          онлайн-установщик (Linux/macOS)
 ```
 
 ## Запуск в QEMU для проверки
@@ -63,17 +76,18 @@ FerOS-Desktop/
 
 ## Онлайн-установка
 
-Образ лежит в GitHub Releases (две части <2 ГБ, лимит ассетов). Установщик в этом
-репозитории сам качает части, склеивает ISO, сверяет SHA256 и пишет флешку:
+Основной источник образа — archive.org (один файл). Fallback — части в GitHub Releases
+(ограничение 2 ГБ на ассет). Установщик сам качает образ, сверяет SHA256 и (по желанию)
+пишет флешку:
 
 - Windows (от администратора для записи): `powershell -ExecutionPolicy Bypass -File .\install-online.ps1`
-- Linux: `./install-online.sh` или `sudo ./install-online.sh --write /dev/sdX`
+- Linux/macOS: `./install-online.sh` или `sudo ./install-online.sh --write /dev/sdX`
+
+Ссылки:
+- archive.org: https://archive.org/details/feros-desktop-1.0
+- GitHub Release: https://github.com/fere228Github/FerOS-Desktop/releases/tag/v1.0
 
 SHA256 полного образа v1.0: `db442b1f334017a7b6cdbf3200516231d8700def77fdc5525924aa56bdf41aa3`
-
-Дальше образ можно переложить на бесплатное зеркало без лимита 2 ГБ —
-Cloudflare R2 (10 ГБ бесплатно, egress 0 ₽) — тогда установщик станет ещё проще:
-один файл вместо склейки.
 
 ## Лицензии
 
