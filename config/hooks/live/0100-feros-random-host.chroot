@@ -36,6 +36,7 @@ systemctl enable feros-random-id.service tor.service i2pd.service ufw.service ap
 ufw default deny incoming >/dev/null 2>&1 || true
 ufw default deny outgoing >/dev/null 2>&1 || true
 ufw allow out 53/udp >/dev/null 2>&1 || true   # DNS
+ufw allow out 67,68/udp >/dev/null 2>&1 || true  # DHCP (получение IP в live/установке)
 ufw allow out 9050,9051,9001/tcp >/dev/null 2>&1 || true  # Tor SOCKS/control/relay
 ufw allow out 7650,7652/tcp >/dev/null 2>&1 || true       # I2P
 echo "FerOS hook ok"

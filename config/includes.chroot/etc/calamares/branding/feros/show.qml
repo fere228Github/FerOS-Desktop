@@ -40,8 +40,8 @@ Presentation
         Text {
             anchors.horizontalCenter: background1.horizontalCenter
             anchors.top: background1.bottom
-            text: qsTr("Welcome to Debian GNU/Linux.<br/>"+
-                  "The rest of the installation is automated and should complete in a few minutes.")
+            text: qsTr("Welcome to FerOS Desktop.<br/>"+
+                  "Installation is automated. Choose your preset and enjoy your system.")
             wrapMode: Text.WordWrap
             width: 600
             horizontalAlignment: Text.Center

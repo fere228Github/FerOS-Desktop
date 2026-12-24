@@ -2,4 +2,5 @@
 # FerOS: тема загрузки Plymouth — spinner с фирменным watermark (лого в /usr/share/plymouth/themes/spinner/watermark.png)
 set -e
 plymouth-set-default-theme -R spinner
+gtk-update-icon-cache -f -t /usr/share/icons/hicolor >/dev/null 2>&1 || true
 echo "plymouth feros ok"
