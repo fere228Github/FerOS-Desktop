@@ -106,13 +106,15 @@ SHA256 полного образа `feros-desktop-full-2026-12-24.iso`:
 
 ```bash
 ./scripts/build-iso.sh --preset full
-python scripts/make-release.py out/feros-desktop-full-YYYY-MM-DD.iso --version 1.1 --tag v1.1.0 --archive-id feros-desktop-1.1
+python scripts/make-release.py out/feros-desktop-full-YYYY-MM-DD.iso --version X.Y --tag vX.Y.0 --archive-id feros-desktop-X.Y
 python scripts/upload-archive-org.py
-gh release upload v1.1.0 out/*.iso.001 out/*.iso.002 out/SHA256SUMS.txt
+gh release upload vX.Y.0 out/*.iso.001 out/*.iso.002 out/SHA256SUMS.txt
 ```
 
 `make-release.py` считает SHA256, режет ISO на части <2 ГБ, пишет `release.json`
 и обновляет URL/хеши в `install-online.sh`, `install-online.ps1`, `upload-archive-org.py`.
+
+После каждого релиза FerOS Desktop обязательно обновить ссылки/версию на сайте: `D:\FerOS\website\index.html` (кнопка скачивания, promo, ссылки на GitHub Release/archive.org, текст версии).
 
 ## Лицензии
 
