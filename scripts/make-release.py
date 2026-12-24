@@ -57,7 +57,7 @@ def main():
             idx += 1
     full = h_all.hexdigest()
     lines.append(f"{full}  {iso.name}")
-    out_sum.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    out_sum.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(f"FULL {iso.name} sha256={full}")
 
     release = {
@@ -74,7 +74,7 @@ def main():
         "part_hashes": {p["name"]: p["sha256"] for p in parts},
     }
     manifest = ROOT / "release.json"
-    manifest.write_text(json.dumps(release, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    manifest.write_text(json.dumps(release, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     # Обновление констант онлайн-установщиков
     sh = ROOT / "install-online.sh"
@@ -85,7 +85,7 @@ def main():
     s = re.sub(r'^ISO_NAME=.*$', f'ISO_NAME="{iso.name}"', s, flags=re.M)
     s = s.replace('"${ISO_NAME}.001" "${ISO_NAME}.002"',
                   " ".join(f'"{iso.name}.{i:03d}"' for i in range(1, len(parts) + 1)))
-    sh.write_text(s, encoding="utf-8")
+    sh.write_text(s, encoding="utf-8", newline="\n")
 
     ps1 = ROOT / "install-online.ps1"
     s = ps1.read_text(encoding="utf-8")
@@ -94,7 +94,7 @@ def main():
     s = re.sub(r'^\$ArchiveUrl = .*$', f'$ArchiveUrl = "{release["archive_url"]}"', s, flags=re.M)
     s = re.sub(r'^\$ReleaseBase = .*$', f'$ReleaseBase = "https://github.com/fere228Github/FerOS-Desktop/releases/download/{args.tag}"', s, flags=re.M)
     s = re.sub(r'^\$Parts = @\(.*\)$', '$Parts = @(' + ", ".join(f'"{p["name"]}"' for p in parts) + ')', s, flags=re.M)
-    ps1.write_text(s, encoding="utf-8")
+    ps1.write_text(s, encoding="utf-8", newline="\n")
 
     # Обновление идентификатора archive.org в скрипте загрузки
     up = ROOT / "scripts/upload-archive-org.py"
@@ -104,7 +104,7 @@ def main():
     s = re.sub(r'"title": "FerOS Desktop .*?",', f'"title": "FerOS Desktop {args.version}",', s)
     s = re.sub(r'"FerOS Desktop .*? - experimental', f'"FerOS Desktop {args.version} - experimental', s)
     s = re.sub(r'SHA256 [0-9a-f]{64}', f'SHA256 {full}', s)
-    up.write_text(s, encoding="utf-8")
+    up.write_text(s, encoding="utf-8", newline="\n")
 
     print(f"release.json + installers updated (parts={len(parts)})")
 
