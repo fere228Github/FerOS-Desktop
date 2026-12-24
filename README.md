@@ -11,7 +11,7 @@
 | Слой | Реализация |
 |---|---|
 | База | Debian 13 trixie, `live-build`, amd64, squashfs |
-| Установщик | Calamares (брендированный FerOS), пресеты: `anonymity`, `gaming`, `full` |
+| Установщик | Calamares (брендированный FerOS), пресеты `full`/`anonymity`/`gaming` (выбор при загрузке: `feros_preset=anonymity` или `/etc/feros/preset`) |
 | Анонимность | `tor` + `torsocks`, `i2pd`, `firejail`, `apparmor`, `ufw` (default deny out), `macchanger`, отключённая телеметрия, случайный hostname/MAC на boot |
 | Игры | Steam нативный (`steam-installer`, contrib), Lutris, WineHQ `winehq-stable` + winetricks (Windows-приложения из коробки), `mangohud`, `gamemode`, драйверы `firmware-*`, microcode (gamescope подтягивается из trixie-backports через lutris) |
 | Android | Waydroid (upstream-репозиторий): Android-приложения на рабочем столе, образ LineageOS качается при первом входе (`waydroid-first-run.sh`) |
@@ -54,19 +54,30 @@ FerOS-Desktop/
 │   ├── includes.chroot/       файлы, попадающие в систему
 │   └── packages/              списки пакетов по пресетам
 ├── installer/
-│   └── presets.conf           пресеты выбора в Calamares welcome
+│   └── presets.conf           пресеты выбора (копируется в /etc/calamares/presets.conf)
 ├── scripts/
 │   ├── build-iso.sh           сборка ISO (Linux/WSL)
 │   ├── build-windows.ps1      сборка ISO из Windows через WSL
 │   ├── verify.sh              проверка ISO в QEMU
+│   ├── make-release.py        SHA256, резка ISO, release.json, обновление установщиков
 │   ├── split-iso.py           резка ISO на части для GitHub Release
 │   ├── upload-archive-org.py  загрузка ISO на archive.org
 │   ├── fetch-mtg.py           скачать mtg (MTProto proxy)
 │   ├── fetch-waydroid.py      скачать waydroid .deb
+│   ├── make-logo-png.sh       конвертация логотипа в PNG
 │   └── make-boot-animation.py генерация Plymouth-анимации
+├── release.json               манифест актуального релиза (ISO, SHA256, ссылки)
 ├── install-online.ps1         онлайн-установщик (Windows)
 └── install-online.sh          онлайн-установщик (Linux/macOS)
 ```
+
+### Пресеты установки
+
+Каждый ISO содержит все три стека; при установке можно выбрать, что доустановить в
+целевую систему, через параметр ядра `feros_preset=anonymity` (или `gaming`, `full`,
+по умолчанию `full`), либо создав `/etc/feros/preset` в live-сессии. Модуль
+Calamares `feros-preset` читает `/etc/calamares/presets.conf` и передаёт пакеты
+модулю `packages`, а выбранный пресет сохраняется в `/etc/feros/preset`.
 
 ## Запуск в QEMU для проверки
 
@@ -83,11 +94,25 @@ FerOS-Desktop/
 - Windows (от администратора для записи): `powershell -ExecutionPolicy Bypass -File .\install-online.ps1`
 - Linux/macOS: `./install-online.sh` или `sudo ./install-online.sh --write /dev/sdX`
 
-Ссылки:
-- archive.org: https://archive.org/details/feros-desktop-1.0
-- GitHub Release: https://github.com/fere228Github/FerOS-Desktop/releases/tag/v1.0
+Ссылки (актуальная версия 1.1):
+- archive.org: https://archive.org/details/feros-desktop-1.1
+- GitHub Release: https://github.com/fere228Github/FerOS-Desktop/releases/tag/v1.1.0
+- Манифест: `release.json` (имя ISO, SHA256, части, URL)
 
-SHA256 полного образа v1.0: `db442b1f334017a7b6cdbf3200516231d8700def77fdc5525924aa56bdf41aa3`
+SHA256 полного образа `feros-desktop-full-2026-12-24.iso`:
+`fea217cf39eadb1a91f3eb46a84ee878690e2386f645a359b3d605f924b2edb3`
+
+## Выпуск нового релиза
+
+```bash
+./scripts/build-iso.sh --preset full
+python scripts/make-release.py out/feros-desktop-full-YYYY-MM-DD.iso --version 1.1 --tag v1.1.0 --archive-id feros-desktop-1.1
+python scripts/upload-archive-org.py
+gh release upload v1.1.0 out/*.iso.001 out/*.iso.002 out/SHA256SUMS.txt
+```
+
+`make-release.py` считает SHA256, режет ISO на части <2 ГБ, пишет `release.json`
+и обновляет URL/хеши в `install-online.sh`, `install-online.ps1`, `upload-archive-org.py`.
 
 ## Лицензии
 

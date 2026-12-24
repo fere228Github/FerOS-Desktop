@@ -6,10 +6,10 @@
 #   sudo ./install-online.sh --write /dev/sdX
 set -uo pipefail
 
-ARCHIVE_URL="https://archive.org/download/feros-desktop-1.0/feros-desktop-full-2026-12-11.iso"
-RELEASE_BASE="https://github.com/fere228Github/FerOS-Desktop/releases/download/v1.0"
-EXPECTED="db442b1f334017a7b6cdbf3200516231d8700def77fdc5525924aa56bdf41aa3"
-ISO_NAME="feros-desktop-full-2026-12-11.iso"
+ARCHIVE_URL="https://archive.org/download/feros-desktop-1.1/feros-desktop-full-2026-12-24.iso"
+RELEASE_BASE="https://github.com/fere228Github/FerOS-Desktop/releases/download/v1.1.0"
+EXPECTED="fea217cf39eadb1a91f3eb46a84ee878690e2386f645a359b3d605f924b2edb3"
+ISO_NAME="feros-desktop-full-2026-12-24.iso"
 OUT_DIR="${HOME}/Downloads/FerOS"
 WRITE_DEV=""
 
@@ -62,10 +62,10 @@ curl -L -C - --retry 5 --retry-delay 3 -o "$ISO_NAME" "$ARCHIVE_URL" || true
 if ! check_hash; then
   echo "archive.org не дал целый файл - беру части с GitHub Release ..."
   rm -f "$ISO_NAME"
-  for p in "${ISO_NAME}.001" "${ISO_NAME}.002"; do
+  for p in "feros-desktop-full-2026-12-24.iso.001" "feros-desktop-full-2026-12-24.iso.002"; do
     curl -L -C - --retry 5 --retry-delay 3 -o "$p" "$RELEASE_BASE/$p" || { echo "скачивание $p упало" >&2; exit 1; }
   done
-  cat "${ISO_NAME}.001" "${ISO_NAME}.002" > "$ISO_NAME"
+  cat "feros-desktop-full-2026-12-24.iso.001" "feros-desktop-full-2026-12-24.iso.002" > "$ISO_NAME"
 fi
 check_hash || { echo "SHA256 не сошёлся: $OUT_DIR/$ISO_NAME" >&2; exit 1; }
 echo "OK: $OUT_DIR/$ISO_NAME (SHA256 совпал)"

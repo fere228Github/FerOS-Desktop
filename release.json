@@ -1,0 +1,19 @@
+{
+  "version": "1.1",
+  "tag": "v1.1.0",
+  "iso": "feros-desktop-full-2026-12-24.iso",
+  "sha256": "fea217cf39eadb1a91f3eb46a84ee878690e2386f645a359b3d605f924b2edb3",
+  "size": 2994323456,
+  "archive_id": "feros-desktop-1.1",
+  "archive_url": "https://archive.org/download/feros-desktop-1.1/feros-desktop-full-2026-12-24.iso",
+  "archive_page": "https://archive.org/details/feros-desktop-1.1",
+  "release_url": "https://github.com/fere228Github/FerOS-Desktop/releases/download/v1.1.0",
+  "parts": [
+    "feros-desktop-full-2026-12-24.iso.001",
+    "feros-desktop-full-2026-12-24.iso.002"
+  ],
+  "part_hashes": {
+    "feros-desktop-full-2026-12-24.iso.001": "95b0036d499ef356eec531358c452e18351a1e8baa2a0319881a54960ac3b794",
+    "feros-desktop-full-2026-12-24.iso.002": "d3d39806414583be000d1b6e4bc5827043378de06eadab2eff1baf739dd60512"
+  }
+}

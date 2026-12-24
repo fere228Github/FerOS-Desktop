@@ -1,9 +1,9 @@
 out/
 cache/
-build.log
-build-inc.log
-release.log
-upload-archive.log
+build*.log
+release*.log
+upload-archive*.log
+_tmp_*
 config/package-lists/feros-base.list.chroot
 chroot/
 binary/

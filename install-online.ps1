@@ -4,14 +4,14 @@
 # Запись на диск требует администратора и подтверждения.
 param(
   [string]$OutDir = "$env:USERPROFILE\Downloads\FerOS",
-  [string]$ExpectedHash = "db442b1f334017a7b6cdbf3200516231d8700def77fdc5525924aa56bdf41aa3",
+  [string]$ExpectedHash = "fea217cf39eadb1a91f3eb46a84ee878690e2386f645a359b3d605f924b2edb3"
   [switch]$SkipWrite
 )
 $ErrorActionPreference = "Stop"
-$IsoName = "feros-desktop-full-2026-12-11.iso"
-$ArchiveUrl = "https://archive.org/download/feros-desktop-1.0/$IsoName"
-$ReleaseBase = "https://github.com/fere228Github/FerOS-Desktop/releases/download/v1.0"
-$Parts = @("$IsoName.001", "$IsoName.002")
+$IsoName = "feros-desktop-full-2026-12-24.iso"
+$ArchiveUrl = "https://archive.org/download/feros-desktop-1.1/feros-desktop-full-2026-12-24.iso"
+$ReleaseBase = "https://github.com/fere228Github/FerOS-Desktop/releases/download/v1.1.0"
+$Parts = @("feros-desktop-full-2026-12-24.iso.001", "feros-desktop-full-2026-12-24.iso.002")
 New-Item -ItemType Directory -Force $OutDir | Out-Null
 $iso = Join-Path $OutDir $IsoName
 

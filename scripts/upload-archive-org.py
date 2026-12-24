@@ -14,9 +14,9 @@ import os
 import sys
 from pathlib import Path
 
-IDENTIFIER = os.environ.get("FEROS_ARCHIVE_IDENTIFIER", "feros-desktop-1.0")
+IDENTIFIER = os.environ.get("FEROS_ARCHIVE_IDENTIFIER", "feros-desktop-1.1")
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_ISO = ROOT / "out/feros-desktop-full-2026-12-11.iso"
+DEFAULT_ISO = ROOT / "out/feros-desktop-full-2026-12-24.iso"
 
 
 def _pick_iso() -> Path:
@@ -53,12 +53,12 @@ def main():
     import internetarchive as ia
 
     metadata = {
-        "title": "FerOS Desktop 1.0",
+        "title": "FerOS Desktop 1.1",
         "description": (
-            "FerOS Desktop 1.0 - experimental live operating system based on Debian 13 (trixie) amd64 ISO. "
+            "FerOS Desktop 1.1 - experimental live operating system based on Debian 13 (trixie) amd64 ISO. "
             "Custom Calamares installer, anonymity stack (Tor/I2P), gaming (Steam/Wine/Lutris/Gamescope), "
             "Android apps via Waydroid, built-in Telegram MTProto proxy (mtg). "
-            "SHA256 db442b1f334017a7b6cdbf3200516231d8700def77fdc5525924aa56bdf41aa3. "
+            "SHA256 fea217cf39eadb1a91f3eb46a84ee878690e2386f645a359b3d605f924b2edb3. "
             "Source: https://github.com/fere228Github/FerOS-Desktop"
         ),
         "creator": "fere228Github",
